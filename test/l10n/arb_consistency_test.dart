@@ -58,6 +58,17 @@ void main() {
     expect(l10n.homeHoursAgo(24), '24 часа назад');
   });
 
+  test('About strings keep the brand and read naturally in ru', () {
+    final ruL10n = lookupAppLocalizations(const Locale('ru'));
+    final enL10n = lookupAppLocalizations(const Locale('en'));
+    expect(enL10n.homeAbout, 'About RoomTime');
+    expect(ruL10n.homeAbout, 'О RoomTime');
+    expect(ruL10n.homeAboutLicenses, 'Лицензии открытого ПО');
+    expect(ruL10n.homeAboutPrivacy, 'Политика конфиденциальности');
+    expect(ruL10n.homeAboutSupport, 'Поддержка и жалобы');
+    expect(ruL10n.roomClose, 'Закрыть');
+  });
+
   test('brand is never translated', () {
     expect(ru['appName'], 'RoomTime');
     expect(en['appName'], 'RoomTime');

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:roomtime/core/config/app_page.dart';
 import 'package:roomtime/core/utils/platform.dart';
 import 'package:roomtime/l10n/l10n.dart';
+import 'package:roomtime/presentation/features/home/widgets/about_button.dart';
 import 'package:roomtime/presentation/features/home/widgets/home_actions.dart';
 import 'package:roomtime/presentation/features/home/widgets/join_with_code_field.dart';
 import 'package:roomtime/presentation/features/home/widgets/recent_rooms_list.dart';
@@ -10,8 +12,13 @@ import 'package:roomtime/presentation/widgets/liquid_bounce_button.dart';
 
 class HomeMobileLayout extends StatelessWidget {
   final HomeCameraToggle? camera;
+  final AppPageUrl pageUrl;
 
-  const HomeMobileLayout({super.key, required this.camera});
+  const HomeMobileLayout({
+    super.key,
+    required this.camera,
+    required this.pageUrl,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +60,8 @@ class HomeMobileLayout extends StatelessWidget {
                         semanticLabel: context.l10n.homeCameraPreview,
                         toggled: camera.on,
                       ),
+                    const SizedBox(width: 8),
+                    HomeAboutButton(pageUrl: pageUrl),
                   ],
                 ),
                 Expanded(

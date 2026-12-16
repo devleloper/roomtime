@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:roomtime/core/config/app_page.dart';
 import 'package:roomtime/core/router/app_routes.dart';
 import 'package:roomtime/data/repositories/recent_rooms_repository.dart';
 import 'package:roomtime/domain/entities/recent_room.dart';
@@ -9,8 +10,10 @@ import 'package:roomtime/domain/failures/failure.dart';
 import 'package:roomtime/domain/services/media_preview.dart';
 import 'package:roomtime/presentation/features/home/bloc/home_bloc.dart';
 import 'package:roomtime/presentation/features/home/view/home_screen.dart';
+import 'package:roomtime/presentation/features/home/widgets/about_button.dart';
 import 'package:roomtime/presentation/features/home/widgets/home_desktop_layout.dart';
 import 'package:roomtime/presentation/features/home/widgets/home_mobile_layout.dart';
+import 'package:roomtime/presentation/theme/app_colors.dart';
 import 'package:roomtime/presentation/widgets/custom_text_field.dart';
 import 'package:roomtime/presentation/widgets/glass_button.dart';
 import 'package:roomtime/presentation/widgets/glass_surface.dart';
@@ -25,6 +28,8 @@ import '../feature_harness.dart';
 import 'package:roomtime/l10n/app_localizations.dart';
 
 final l10n = lookupAppLocalizations(const Locale('en'));
+
+Uri pageUrl(AppPage page) => Uri.parse('https://rooms.test${page.path}');
 
 class FailingStore extends InMemoryKeyValueStore {
   bool failing = false;
@@ -74,6 +79,7 @@ void main() {
               HomeBloc(LocalRecentRoomsRepository(store), rooms)
                 ..add(const HomeStarted()),
           child: HomeScreen(
+            pageUrl: pageUrl,
             createPreview: preview == null ? null : () => preview,
           ),
         ),
@@ -452,6 +458,71 @@ void main() {
     });
   });
 
+  group('about', () {
+    Future<void> expectAboutAfterTitle(WidgetTester tester) async {
+      final about = find.bySemanticsLabel(l10n.homeAbout);
+      expect(about, findsOneWidget);
+      final title = tester.getRect(find.text(l10n.appName));
+      final button = tester.getRect(about);
+      final create = tester.getRect(find.bySemanticsLabel(l10n.homeCreateRoom));
+      expect(button.left, greaterThan(title.left));
+      expect(button.bottom, lessThan(create.top));
+      expect(button.width, greaterThanOrEqualTo(48));
+      expect(button.height, greaterThanOrEqualTo(48));
+
+      for (final x in [button.left + 2, button.right - 2]) {
+        await tester.tapAt(Offset(x, button.center.dy));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.homeAboutLicenses), findsOneWidget);
+        await tester.tap(dialogButton(l10n.roomClose));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.homeAboutLicenses), findsNothing);
+      }
+    }
+
+    testWidgets('phone: the i button in the title row opens About', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpHome(tester);
+      await expectAboutAfterTitle(tester);
+      semantics.dispose();
+    });
+
+    testWidgets('wide: the i button next to the sidebar title opens About', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpHome(tester, size: const Size(1200, 800));
+      await expectAboutAfterTitle(tester);
+
+      final circle = find.descendant(
+        of: find.byType(HomeAboutButton),
+        matching: find.byWidgetPredicate(
+          (widget) => widget is SizedBox && widget.width == 28,
+        ),
+      );
+      final create = find.bySemanticsLabel(l10n.homeCreateRoom);
+      expect(tester.getRect(circle.first).right, tester.getRect(create).right);
+      semantics.dispose();
+    });
+  });
+
+  group('primary buttons', () {
+    Color textColor(WidgetTester tester, String text) =>
+        tester.widget<Text>(find.text(text)).style!.color!;
+
+    testWidgets('Create Room and Join use the on-primary ink', (tester) async {
+      await pumpHome(tester);
+      expect(textColor(tester, l10n.homeCreateRoom), AppColors.onPrimary);
+      expect(
+        tester.widget<Icon>(find.byIcon(Icons.video_call)).color,
+        AppColors.onPrimary,
+      );
+      expect(textColor(tester, l10n.homeJoin), AppColors.onPrimary);
+    });
+  });
+
   group('camera backdrop', () {
     testWidgets('never prompts on Home; offers a button instead', (
       tester,
@@ -501,6 +572,21 @@ void main() {
       expect(preview.state.cameraEnabled, isTrue);
 
       await tapVisible(tester, find.bySemanticsLabel(l10n.homeCameraPreview));
+      expect(preview.releaseCalls, 1);
+    });
+
+    testWidgets('wide: the camera button takes taps up to its outer edge', (
+      tester,
+    ) async {
+      final preview = FakeMediaPreview();
+      await pumpHome(tester, preview: preview, size: const Size(1200, 800));
+      await tester.pumpAndSettle();
+
+      final button = tester.getRect(
+        find.bySemanticsLabel(l10n.homeCameraPreview),
+      );
+      await tester.tapAt(Offset(button.right - 2, button.center.dy));
+      await tester.pumpAndSettle();
       expect(preview.releaseCalls, 1);
     });
 
@@ -556,7 +642,7 @@ void main() {
                 create: (_) =>
                     HomeBloc(LocalRecentRoomsRepository(store), rooms)
                       ..add(const HomeStarted()),
-                child: HomeScreen(notices: notices),
+                child: HomeScreen(pageUrl: pageUrl, notices: notices),
               ),
             ),
             GoRoute(

@@ -30,7 +30,7 @@ class CreateRoomButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.video_call, color: Colors.white),
+              const Icon(Icons.video_call, color: AppColors.onPrimary),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
@@ -39,7 +39,7 @@ class CreateRoomButton extends StatelessWidget {
                   style: TextStyle(
                     fontSize: sidebar ? 16 : 17,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                   ),
                 ),
               ),

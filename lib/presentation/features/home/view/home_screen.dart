@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomtime/core/config/app_page.dart';
 import 'package:roomtime/core/router/app_routes.dart';
 import 'package:roomtime/core/utils/platform.dart';
 import 'package:roomtime/domain/services/media_preview.dart';
@@ -21,8 +22,11 @@ class HomeScreen extends StatefulWidget {
 
   final MediaPreview Function()? createPreview;
 
+  final AppPageUrl pageUrl;
+
   const HomeScreen({
     super.key,
+    required this.pageUrl,
     this.openCreateSheet = false,
     this.notices,
     this.createPreview,
@@ -227,9 +231,15 @@ class _HomeScreenState extends State<HomeScreen> {
               builder: (context, constraints) {
                 final isTabletOrDesktop = constraints.maxWidth > 600;
                 if (isPhone && !isTabletOrDesktop) {
-                  return HomeMobileLayout(camera: _cameraToggle);
+                  return HomeMobileLayout(
+                    camera: _cameraToggle,
+                    pageUrl: widget.pageUrl,
+                  );
                 }
-                return HomeDesktopLayout(camera: _cameraToggle);
+                return HomeDesktopLayout(
+                  camera: _cameraToggle,
+                  pageUrl: widget.pageUrl,
+                );
               },
             ),
           ],

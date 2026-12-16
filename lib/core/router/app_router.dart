@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:roomtime/core/config/app_config.dart';
 import 'package:roomtime/core/di/injection.dart';
 import 'package:roomtime/core/router/app_routes.dart';
 import 'package:roomtime/domain/entities/room_code.dart';
@@ -30,6 +31,7 @@ final GoRouter appRouter = GoRouter(
             openCreateSheet: extra.openCreateSheet,
             notices: _homeNotices,
             createPreview: getIt.call<MediaPreview>,
+            pageUrl: getIt<AppConfig>().pageUrl,
           ),
         );
       },
