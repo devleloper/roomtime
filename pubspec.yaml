@@ -50,6 +50,7 @@ flutter:
 
   assets:
     - assets/sounds/
+    - assets/fonts/inter/OFL.txt
 
   # Inter 4.1 (SIL OFL 1.1, assets/fonts/inter/OFL.txt) is bundled so that no
   # platform, including web, fetches fonts from a third-party CDN.
