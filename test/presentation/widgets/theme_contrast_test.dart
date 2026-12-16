@@ -44,6 +44,7 @@ List<Pair> schemePairs(ColorScheme s, AppSemanticColors x) => [
     s.surfaceContainerLow,
     text,
   ),
+  ('onPrimary/primary (dialog primary)', s.onPrimary, s.primary, text),
   ('primary/surface (text buttons, links)', s.primary, s.surface, text),
   (
     'primary/surfaceContainerHigh (dialog actions)',
@@ -134,16 +135,22 @@ void main() {
 
   test('pinned contrast ratios for primary button and glass borders', () {
     const s = AppColorSchemes.dark;
-    expect(contrast(s.onPrimary, s.primary), closeTo(2.47, 0.01));
-    for (final alpha in [
-      AppGlass.dialogBorderAlpha,
-      AppGlass.fieldBorderAlpha,
-    ]) {
-      final rim = Color.alphaBlend(
-        s.onSurface.withValues(alpha: alpha),
-        Colors.black,
+    expect(contrast(s.onPrimary, s.primary), closeTo(6.98, 0.01));
+    expect(AppColors.onPrimary, s.onPrimary);
+
+    Color rimOver(double alpha, Color background) {
+      return Color.alphaBlend(s.onSurface.withValues(alpha: alpha), background);
+    }
+
+    expect(
+      contrast(rimOver(AppGlass.dialogBorderAlpha, Colors.black), Colors.black),
+      closeTo(1.66, 0.02),
+    );
+    for (final background in [Colors.black, s.surface]) {
+      expect(
+        contrast(rimOver(AppGlass.fieldBorderAlpha, background), background),
+        closeTo(4.41, 0.02),
       );
-      expect(contrast(rim, Colors.black), closeTo(1.66, 0.02));
     }
     expect(contrast(s.primary, s.surface), greaterThanOrEqualTo(ui));
   });
