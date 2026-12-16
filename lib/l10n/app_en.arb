@@ -152,6 +152,26 @@
   "@homeCreateRetry": {
     "description": "New room sheet: retry button after an error."
   },
+  "homeAbout": "About RoomTime",
+  "@homeAbout": {
+    "description": "Home screen: tooltip and accessible name of the round info button in the title row, and the title of the About dialog it opens. Keep the brand RoomTime untranslated."
+  },
+  "homeAboutLicenses": "Open-source licenses",
+  "@homeAboutLicenses": {
+    "description": "About dialog: button that opens the list of open-source licenses. Short, one line."
+  },
+  "homeAboutPrivacy": "Privacy policy",
+  "@homeAboutPrivacy": {
+    "description": "About dialog: button that opens the privacy policy web page in the browser. Short, one line."
+  },
+  "homeAboutSupport": "Support & report abuse",
+  "@homeAboutSupport": {
+    "description": "About dialog: button that opens the support page in the browser, where users get help and report abuse. Short, one line."
+  },
+  "homeAboutLinkFailed": "Couldn't open the page.",
+  "@homeAboutLinkFailed": {
+    "description": "About dialog: error notice when the privacy or support page can't be opened in the browser."
+  },
   "roomFinding": "Finding the room…",
   "@roomFinding": {
     "description": "Lobby: loading state."
@@ -801,7 +821,7 @@
   },
   "roomClose": "Close",
   "@roomClose": {
-    "description": "Keyboard shortcuts: dialog button."
+    "description": "Close button of dialogs and panels: keyboard shortcuts, participants, the About dialog on Home."
   },
   "inviteReady": "Your room is ready",
   "@inviteReady": {

@@ -44,7 +44,12 @@ List<Pair> schemePairs(ColorScheme s, AppSemanticColors x) => [
     s.surfaceContainerLow,
     text,
   ),
-  ('onPrimary/primary (dialog primary)', s.onPrimary, s.primary, text),
+  (
+    'onPrimary/primary (dialog primary, Home CTAs)',
+    s.onPrimary,
+    s.primary,
+    text,
+  ),
   ('primary/surface (text buttons, links)', s.primary, s.surface, text),
   (
     'primary/surfaceContainerHigh (dialog actions)',

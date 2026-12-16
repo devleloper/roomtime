@@ -139,6 +139,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeCreateRetry => 'Повторить';
 
   @override
+  String get homeAbout => 'О RoomTime';
+
+  @override
+  String get homeAboutLicenses => 'Лицензии открытого ПО';
+
+  @override
+  String get homeAboutPrivacy => 'Политика конфиденциальности';
+
+  @override
+  String get homeAboutSupport => 'Поддержка и жалобы';
+
+  @override
+  String get homeAboutLinkFailed => 'Не удалось открыть страницу.';
+
+  @override
   String get roomFinding => 'Ищем комнату…';
 
   @override

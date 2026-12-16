@@ -1,4 +1,5 @@
 import 'package:roomtime/core/config/app_config.dart';
+import 'package:roomtime/core/config/app_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -28,5 +29,41 @@ void main() {
       () => AppConfig.resolve(apiBaseUrl: 'ftp://x.test'),
       throwsStateError,
     );
+  });
+
+  group('pageUrl', () {
+    test('uses the API host', () {
+      final config = AppConfig.resolve(
+        apiBaseUrl: 'https://rooms.example.com:8443/api/?x=1#y',
+      );
+      expect(
+        config.pageUrl(AppPage.privacy),
+        Uri.parse('https://rooms.example.com:8443/privacy'),
+      );
+      expect(
+        config.pageUrl(AppPage.support),
+        Uri.parse('https://rooms.example.com:8443/support'),
+      );
+    });
+
+    test('uses the page origin when the web build omits the API host', () {
+      final config = AppConfig.resolve(
+        apiBaseUrl: '',
+        webOrigin: 'https://rooms.example.com',
+      );
+      expect(
+        config.pageUrl(AppPage.privacy),
+        Uri.parse('https://rooms.example.com/privacy'),
+      );
+    });
+
+    test('has a path only: no query or fragment', () {
+      final url = AppConfig.resolve(
+        apiBaseUrl: 'http://localhost:8080/?code=abc',
+      ).pageUrl(AppPage.support);
+      expect(url.toString(), 'http://localhost:8080/support');
+      expect(url.hasQuery, isFalse);
+      expect(url.hasFragment, isFalse);
+    });
   });
 }

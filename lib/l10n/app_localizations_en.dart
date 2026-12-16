@@ -132,6 +132,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCreateRetry => 'Try again';
 
   @override
+  String get homeAbout => 'About RoomTime';
+
+  @override
+  String get homeAboutLicenses => 'Open-source licenses';
+
+  @override
+  String get homeAboutPrivacy => 'Privacy policy';
+
+  @override
+  String get homeAboutSupport => 'Support & report abuse';
+
+  @override
+  String get homeAboutLinkFailed => 'Couldn\'t open the page.';
+
+  @override
   String get roomFinding => 'Finding the room…';
 
   @override

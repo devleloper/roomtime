@@ -284,6 +284,36 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get homeCreateRetry;
 
+  /// Home screen: tooltip and accessible name of the round info button in the title row, and the title of the About dialog it opens. Keep the brand RoomTime untranslated.
+  ///
+  /// In en, this message translates to:
+  /// **'About RoomTime'**
+  String get homeAbout;
+
+  /// About dialog: button that opens the list of open-source licenses. Short, one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get homeAboutLicenses;
+
+  /// About dialog: button that opens the privacy policy web page in the browser. Short, one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get homeAboutPrivacy;
+
+  /// About dialog: button that opens the support page in the browser, where users get help and report abuse. Short, one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Support & report abuse'**
+  String get homeAboutSupport;
+
+  /// About dialog: error notice when the privacy or support page can't be opened in the browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the page.'**
+  String get homeAboutLinkFailed;
+
   /// Lobby: loading state.
   ///
   /// In en, this message translates to:
@@ -1112,7 +1142,7 @@ abstract class AppLocalizations {
   /// **'Show shortcuts'**
   String get roomShortcutHelp;
 
-  /// Keyboard shortcuts: dialog button.
+  /// Close button of dialogs and panels: keyboard shortcuts, participants, the About dialog on Home.
   ///
   /// In en, this message translates to:
   /// **'Close'**

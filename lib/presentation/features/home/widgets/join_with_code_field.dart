@@ -90,7 +90,7 @@ class _JoinWithCodeFieldState extends State<JoinWithCodeField> {
                   dimension: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                   ),
                 )
               : Text(
@@ -98,7 +98,7 @@ class _JoinWithCodeFieldState extends State<JoinWithCodeField> {
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                   ),
                 ),
         );

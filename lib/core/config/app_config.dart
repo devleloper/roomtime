@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:roomtime/core/config/app_page.dart';
 
 @immutable
 class AppConfig {
@@ -32,6 +33,9 @@ class AppConfig {
   }
 
   String get apiV1 => '${apiBaseUrl.toString()}/v1';
+
+  // The web app and the API share the public host, so its pages live there too.
+  Uri pageUrl(AppPage page) => Uri.parse('${apiBaseUrl.origin}${page.path}');
 
   static Uri _origin(String value) {
     var raw = value;
