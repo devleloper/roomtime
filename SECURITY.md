@@ -30,7 +30,7 @@ RoomTime is maintained by volunteers; there is no bug bounty.
 | `main` | Yes, fixes land here first |
 | Older releases | No; please upgrade |
 
-No release has been tagged yet; until then only `main` is supported.
+The latest tagged release (`v1.0.0`) and `main` are supported.
 
 ## Scope
 
