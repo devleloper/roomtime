@@ -5,6 +5,7 @@ abstract final class AppPalette {
   static const Color blue40 = Color(0xFF006A9E);
   static const Color blue30 = Color(0xFF004D74);
   static const Color blue90 = Color(0xFFCCE9FF);
+  static const Color ink = Color(0xFF001D2F);
 
   static const Color doorlight = Color(0xFFFFB164);
 
@@ -56,6 +57,7 @@ abstract final class AppPalette {
 
 abstract final class AppColors {
   static const Color primary = AppPalette.brandBlue;
+  static const Color onPrimary = AppPalette.ink;
   static const Color background = AppPalette.neutral7;
   static const Color surface = AppPalette.neutral12;
   static const Color textPrimary = AppPalette.neutral100;

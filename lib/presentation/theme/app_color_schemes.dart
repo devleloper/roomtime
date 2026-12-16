@@ -5,7 +5,7 @@ abstract final class AppColorSchemes {
   static const ColorScheme dark = ColorScheme(
     brightness: Brightness.dark,
     primary: AppPalette.brandBlue,
-    onPrimary: AppPalette.neutral100,
+    onPrimary: AppPalette.ink,
     primaryContainer: AppPalette.blue30,
     onPrimaryContainer: AppPalette.blue90,
     secondary: AppPalette.mist80,

@@ -93,7 +93,7 @@ abstract final class AppGlass {
   static const double dialogBorderAlpha = 0.2;
   static const double subtleBorderAlpha = 0.1;
 
-  static const double fieldBorderAlpha = 0.2;
+  static const double fieldBorderAlpha = 0.45;
 
   static const double panelMinAlpha = 0.72;
 

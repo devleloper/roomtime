@@ -56,9 +56,11 @@ class GlassDialogButton extends StatelessWidget {
       ),
       GlassButtonStyle.destructive => AppColors.error,
     };
-    final foreground = style == GlassButtonStyle.destructive
-        ? Colors.black
-        : Colors.white;
+    final foreground = switch (style) {
+      GlassButtonStyle.primary => AppColors.onPrimary,
+      GlassButtonStyle.secondary => Colors.white,
+      GlassButtonStyle.destructive => Colors.black,
+    };
     final enabled = onPressed != null && !isLoading;
     final content = Container(
       padding: const EdgeInsets.symmetric(

@@ -8,8 +8,10 @@ import 'package:roomtime/presentation/theme/app_tokens.dart';
 import 'package:roomtime/presentation/widgets/custom_bounce_button.dart';
 import 'package:roomtime/presentation/widgets/custom_text_field.dart';
 import 'package:roomtime/presentation/widgets/focus_ring.dart';
+import 'package:roomtime/presentation/widgets/glass_button.dart';
 import 'package:roomtime/presentation/widgets/glass_effect.dart';
 import 'package:roomtime/presentation/widgets/glass_surface.dart';
+import 'package:roomtime/presentation/widgets/glass_text_field.dart';
 import 'package:roomtime/presentation/widgets/liquid_bounce_button.dart';
 
 import 'harness.dart';
@@ -320,6 +322,55 @@ void main() {
     });
   });
 
+  group('GlassDialogButton', () {
+    Color labelColor(WidgetTester tester, String label) =>
+        tester.widget<Text>(find.text(label)).style!.color!;
+
+    testWidgets('primary: ink label and icon on brand blue', (tester) async {
+      await pumpApp(
+        tester,
+        GlassDialogButton(
+          label: 'Create',
+          icon: Icons.add,
+          style: GlassButtonStyle.primary,
+          onPressed: () {},
+        ),
+      );
+      final fill = tester.widget<Container>(
+        find
+            .ancestor(of: find.text('Create'), matching: find.byType(Container))
+            .first,
+      );
+      expect((fill.decoration! as BoxDecoration).color, AppColors.primary);
+      expect(labelColor(tester, 'Create'), AppColors.onPrimary);
+      expect(
+        tester.widget<Icon>(find.byIcon(Icons.add)).color,
+        AppColors.onPrimary,
+      );
+    });
+
+    testWidgets('secondary white, destructive black labels unchanged', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            GlassDialogButton(label: 'Cancel', onPressed: () {}),
+            GlassDialogButton(
+              label: 'End',
+              style: GlassButtonStyle.destructive,
+              onPressed: () {},
+            ),
+          ],
+        ),
+      );
+      expect(labelColor(tester, 'Cancel'), Colors.white);
+      expect(labelColor(tester, 'End'), Colors.black);
+    });
+  });
+
   group('text fields', () {
     EditableText editable(WidgetTester tester) =>
         tester.widget<EditableText>(find.byType(EditableText));
@@ -445,6 +496,28 @@ void main() {
       expect(controller.text, 'abcd');
       await tester.testTextInput.receiveAction(TextInputAction.go);
       expect(submitted, 'abcd');
+    });
+
+    testWidgets('GlassTextField: white 45 % rim at rest, blue on focus', (
+      tester,
+    ) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await pumpApp(
+        tester,
+        GlassTextField(controller: controller, label: 'Name'),
+      );
+      final decoration = tester
+          .widget<TextField>(find.byType(TextField))
+          .decoration!;
+      expect(
+        (decoration.enabledBorder! as OutlineInputBorder).borderSide.color,
+        Colors.white.withValues(alpha: 0.45),
+      );
+      expect(
+        (decoration.focusedBorder! as OutlineInputBorder).borderSide.color,
+        AppColors.primary,
+      );
     });
   });
 }
