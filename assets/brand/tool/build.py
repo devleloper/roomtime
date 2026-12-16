@@ -13,6 +13,7 @@ Inputs:
 Outputs (for the chosen mark):
   src/*.svg                             generated vector masters
   icon/**.png, splash/*.png, logo/*.png platform rasters
+  store/*.png                           Google Play hi-res icon and feature graphic
   docs/design/img/logo-sheet.png, icon-sheet.png
 Always (all three marks, independent of --mark):
   docs/design/img/icon-options.png      comparison sheet B / C (+ A reference)
@@ -285,6 +286,40 @@ def build_pngs(tools, src, logo_size):
     return results
 
 
+# ---------------------------------------------------------------- store
+
+def build_store(tools, m, src):
+    """Google Play listing graphics (App Store and Mac App Store take their
+    icon from the app bundle). Logo only, no text to localise."""
+    # Feature graphic 1024x500, opaque: dark lockup on Night with a soft blue
+    # glow, centred so cropping and the optional video play button keep it.
+    lw = 560
+    _, _, vw, vh = map(float, re.search(r'viewBox="([^"]+)"', open(src['logo-dark']).read())
+                       .group(1).split())
+    lh = lw * vh / vw
+    body = (f'  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">'
+            f'<stop offset="0" stop-color="{BLUE}" stop-opacity="0.28"/>'
+            f'<stop offset="1" stop-color="{BLUE}" stop-opacity="0"/>'
+            f'</radialGradient></defs>\n'
+            f'  <rect width="1024" height="500" fill="{NIGHT}"/>\n'
+            f'  <ellipse cx="512" cy="250" rx="460" ry="300" fill="url(#glow)"/>\n'
+            + nested(src['logo-dark'], (1024 - lw) / 2, (500 - lh) / 2, lw))
+    feature = os.path.join(SRC, 'roomtime-play-feature.svg')
+    write(feature, svg(1024, 500, body, title='RoomTime feature graphic', key=m.key))
+    jobs = [
+        # Play hi-res icon: 512x512, 32-bit PNG, full bleed (Play applies
+        # the mask and shadow).
+        (src['app-icon'], 'store/play-icon-512.png', 512, 512, False),
+        (feature, 'store/play-feature-graphic-1024x500.png', 1024, 500, True),
+    ]
+    results = []
+    for path, rel, w, h, opaque in jobs:
+        dst = os.path.join(BRAND, rel)
+        render(tools, path, dst, w, h, opaque)
+        results.append((rel, *png_info(dst)))
+    return results
+
+
 # ---------------------------------------------------------------- previews
 
 def label(x, y, text, fill, size=14, anchor='start', weight='normal'):
@@ -522,6 +557,7 @@ def main():
         tools = compile_tools(tmp)
         src, logo_size = build_svgs(tools, m)
         results = build_pngs(tools, src, logo_size)
+        results += build_store(tools, m, src)
         os.makedirs(DOCS_IMG, exist_ok=True)
         logo_sheet(tools, m, src, tmp)
         icon_sheet(tools, m, src, tmp)
